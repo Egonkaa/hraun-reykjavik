@@ -1,0 +1,62 @@
+---
+// Act 6 · Confidence. Large images wipe in (clip-path reveal, each in its own
+// flow act) beside short, sourced facts. Four different compositions, no cards.
+import FluxImage from './FluxImage.astro';
+import type { Dict } from '../i18n/en';
+import type { ImageView } from '../lib/images';
+interface Props { d: Dict; img: Record<string, ImageView>; onDemand: boolean }
+const { d, img, onDemand } = Astro.props;
+const it = d.iceland.items;
+---
+<section id="iceland" class="iceland" data-scene="iceland" aria-labelledby="ice-title">
+  <div class="sc-wrap">
+    <h2 id="ice-title" class="sc-display sc-display--lg iceland__title" data-sc-in>{d.iceland.title}</h2>
+  </div>
+
+  <div class="ice ice--geo" data-sc-act="flow">
+    <div class="ice__bleed" data-sc-reveal="up" data-sc-reveal-at="0.08 0.42">
+      <FluxImage img={img['why-geothermal']} sizes="100vw" onDemand={onDemand} />
+    </div>
+    <div class="sc-wrap ice__over">
+      <div class="ice__text" data-sc-in>
+        <h3 class="ice__h">{it.geothermal.title}</h3>
+        <p>{it.geothermal.text}</p>
+        <p class="ice__src">{d.iceland.sourceLabel}: {it.geothermal.source}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sc-wrap ice-pair">
+    <div class="ice ice--life" data-sc-act="flow">
+      <div class="ice__fig" data-sc-reveal="right" data-sc-reveal-at="0.1 0.45">
+        <FluxImage img={img['why-life']} sizes="(min-width: 900px) 56vw, 100vw" onDemand={onDemand} />
+      </div>
+      <div class="ice__text" data-sc-in>
+        <h3 class="ice__h">{it.life.title}</h3>
+        <p>{it.life.text}</p>
+      </div>
+    </div>
+    <div class="ice ice--safety" data-sc-act="flow">
+      <div class="ice__fig" data-sc-reveal="left" data-sc-reveal-at="0.12 0.48">
+        <FluxImage img={img['why-safety']} sizes="(min-width: 900px) 38vw, 100vw" onDemand={onDemand} />
+      </div>
+      <div class="ice__text" data-sc-in>
+        <h3 class="ice__h">{it.safety.title}</h3>
+        <p>{it.safety.text}</p>
+        <p class="ice__src">{d.iceland.sourceLabel}: {it.safety.source}</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="ice ice--invest" data-sc-act="flow">
+    <div class="sc-wrap ice-invest">
+      <div class="ice__strip" data-sc-reveal="down" data-sc-reveal-at="0.1 0.45">
+        <FluxImage img={img['why-investment']} sizes="(min-width: 900px) 45vw, 100vw" onDemand={onDemand} />
+      </div>
+      <div class="ice__text" data-sc-in>
+        <h3 class="ice__h">{it.investment.title}</h3>
+        <p>{it.investment.text}</p>
+      </div>
+    </div>
+  </div>
+</section>

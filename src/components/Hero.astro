@@ -1,0 +1,60 @@
+---
+// Act 1 · Awe. Four independent planes (bay, aurora, city cutout, lava cutout)
+// plus CSS mist. Planes move at different rates off the act's --sc-p and, on a
+// fine pointer, lean with the pointer. The headline sits between the city and
+// the foreground, so the lava ridge rises over it as you leave.
+import FluxImage from './FluxImage.astro';
+import type { Dict } from '../i18n/en';
+import type { ImageView } from '../lib/images';
+interface Props { d: Dict; img: Record<string, ImageView>; onDemand: boolean }
+const { d, img, onDemand } = Astro.props;
+---
+<section id="bay" class="hero" data-sc-act="pin" data-sc-span="1.8" data-scene="bay" aria-labelledby="hero-title">
+  <div data-sc-stage class="hero__stage" data-hero>
+    <div class="hero__plane hero__plane--far" aria-hidden="true">
+      <div class="hero__lean" style="--lean:6px">
+        <FluxImage img={img['hero-far']} portrait={img['hero-far-portrait']} sizes="100vw" eager decorative onDemand={onDemand} />
+      </div>
+    </div>
+    <div class="hero__plane hero__plane--aurora" aria-hidden="true">
+      <div class="hero__lean" style="--lean:10px">
+        <div class="hero__aurora-drift">
+          {/* one image, three curtains: a swaying base, a mirrored ripple that
+              brightens and fades, and stretched rays that flare. Same URL, one download. */}
+          <div class="aurora-curtain aurora-curtain--base">
+            <FluxImage img={img['hero-aurora']} sizes="100vw" eager decorative onDemand={onDemand} />
+          </div>
+          <div class="aurora-curtain aurora-curtain--ripple">
+            <FluxImage img={img['hero-aurora']} sizes="100vw" eager decorative onDemand={onDemand} />
+          </div>
+          <div class="aurora-curtain aurora-curtain--rays">
+            <FluxImage img={img['hero-aurora']} sizes="100vw" eager decorative onDemand={onDemand} />
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="hero__mist hero__mist--back" aria-hidden="true"></div>
+    <div class="hero__plane hero__plane--city">
+      <div class="hero__lean" style="--lean:16px">
+        <FluxImage img={img['hero-city']} sizes="(max-aspect-ratio: 4/5) 220vw, 100vw" eager onDemand={onDemand} />
+      </div>
+    </div>
+
+    <div class="hero__copy">
+      <h1 id="hero-title" class="sc-display hero__title">{d.hero.title}</h1>
+      <p class="hero__sub">{d.hero.sub}</p>
+      <div class="hero__actions">
+        <a class="btn btn--accent" href="#viewing" data-book="any">{d.nav.cta}</a>
+        <a class="btn btn--ghost" href="#residences">{d.hero.secondary}</a>
+      </div>
+    </div>
+
+    <div class="hero__plane hero__plane--near" aria-hidden="true">
+      <div class="hero__lean" style="--lean:30px">
+        <FluxImage img={img['hero-near']} sizes="(max-aspect-ratio: 4/5) 200vw, 110vw" eager decorative onDemand={onDemand} />
+      </div>
+    </div>
+    <div class="hero__mist hero__mist--front" aria-hidden="true"></div>
+    <div class="hero__floor" aria-hidden="true"></div>
+  </div>
+</section>

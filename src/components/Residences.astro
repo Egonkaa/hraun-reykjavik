@@ -1,0 +1,49 @@
+---
+// Act 4 · Desire. Five residences on an asymmetric grid. Each exterior tilts
+// toward the pointer; "View" opens the residence through its own lit window.
+import FluxImage from './FluxImage.astro';
+import ResidenceDialog from './ResidenceDialog.astro';
+import type { Dict } from '../i18n/en';
+import type { ImageView } from '../lib/images';
+import { listings, toEur } from '../data/listings';
+import { formatIsk, formatEur } from '../i18n';
+
+interface Props { d: Dict; img: Record<string, ImageView>; onDemand: boolean }
+const { d, img, onDemand } = Astro.props;
+---
+<section id="residences" class="residences" data-scene="residences" aria-labelledby="res-title">
+  <div class="sc-wrap residences__head" data-sc-in data-sc-stagger="70">
+    <h2 id="res-title" class="sc-display sc-display--lg">{d.residences.title}</h2>
+    <p class="sc-lede residences__intro">{d.residences.intro}</p>
+  </div>
+
+  <div class="sc-wrap res-grid">
+    {listings.map((l, i) => {
+      const c = d.listings[l.id];
+      const ext = img[l.exterior];
+      return (
+        <article class={`res res--${i + 1}`} data-residence={l.id} data-sc-in>
+          <div class="res__media" data-sc-tilt="5" data-window={JSON.stringify(ext.window ?? null)}>
+            <FluxImage img={ext} sizes="(min-width: 900px) 58vw, 100vw" onDemand={onDemand} />
+          </div>
+          <div class="res__body">
+            <p class="res__where">{l.postcode} {d.districts.items[l.district].name}{l.isNew && <> · {d.residences.newBuild}</>}</p>
+            <h3 class="res__name">{c.name}</h3>
+            <p class="res__short">{c.short}</p>
+            <p class="res__facts nums">{l.sizeM2} m² · {l.rooms} {d.residences.labels.rooms.toLowerCase()} · {l.bedrooms} {d.residences.labels.bedrooms.toLowerCase()}</p>
+            <div class="res__foot">
+              <p class="res__price"><span class="nums">{formatIsk(l.priceIsk)}</span><span class="price-eur">{d.residences.labels.approx} {formatEur(toEur(l.priceIsk))}</span></p>
+              <button class="btn btn--line res__open" type="button" data-open-residence={l.id} aria-haspopup="dialog">
+                {d.residences.open}<span class="sr-only"> {c.name}</span>
+              </button>
+            </div>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <p class="sc-wrap residences__note">{d.residences.note}</p>
+
+  {listings.map((l) => <ResidenceDialog d={d} img={img} listing={l} onDemand={onDemand} />)}
+</section>

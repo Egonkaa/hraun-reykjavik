@@ -1,0 +1,45 @@
+---
+// Act 3 · the peak. The exterior pushes in toward its one lit window while the
+// interior opens outward from exactly that window (clip-path inset), until the
+// room is the whole frame. Driven from --sc-p by src/scripts/page.ts.
+import FluxImage from './FluxImage.astro';
+import type { Dict } from '../i18n/en';
+import type { ImageView } from '../lib/images';
+import type { Listing } from '../data/listings';
+import { toEur } from '../data/listings';
+import { formatIsk, formatEur } from '../i18n';
+
+interface Props { d: Dict; img: Record<string, ImageView>; listing: Listing; onDemand: boolean }
+const { d, img, listing, onDemand } = Astro.props;
+const ext = img[listing.exterior];
+const int = img[listing.interior];
+const copy = d.listings[listing.id];
+const district = d.districts.items[listing.district];
+---
+<section id="inside" class="peak" data-sc-act="pin" data-sc-span="3.2" data-scene="inside" aria-labelledby="peak-title">
+  <div data-sc-stage class="peak__stage"
+       data-iris
+       data-window={JSON.stringify(ext.window ?? { x: 0.45, y: 0.5, w: 0.1, h: 0.12 })}
+       data-aspect={(ext.width / ext.height).toFixed(4)}>
+    <div class="peak__ext" data-iris-ext>
+      <FluxImage img={ext} sizes="100vw" onDemand={onDemand} />
+    </div>
+    <div class="peak__int" data-iris-int>
+      <div class="peak__int-inner" data-iris-int-inner>
+        <FluxImage img={int} sizes="100vw" onDemand={onDemand} />
+      </div>
+    </div>
+    <div class="sc-scrim peak__scrim" aria-hidden="true"></div>
+    <div class="peak__copy" data-sc-cue="0.64 1 0.14 0.1">
+      <p class="peak__kicker">{d.peak.kicker} · {copy.name}</p>
+      <h2 id="peak-title" class="sc-display peak__title">{d.peak.title}</h2>
+      <p class="peak__body">{copy.short}</p>
+      <p class="peak__facts">{listing.sizeM2} m² · {listing.rooms} {d.residences.labels.rooms.toLowerCase()} · {listing.postcode} {district.name}</p>
+      <p class="peak__price"><span class="nums">{formatIsk(listing.priceIsk)}</span> <span class="price-eur">{d.residences.labels.approx} {formatEur(toEur(listing.priceIsk))}</span></p>
+      <div class="peak__actions">
+        <button class="btn btn--accent" type="button" data-open-residence={listing.id} aria-haspopup="dialog">{d.peak.open}</button>
+        <a class="btn btn--ghost" href="#viewing" data-book={listing.id}>{d.nav.cta}</a>
+      </div>
+    </div>
+  </div>
+</section>

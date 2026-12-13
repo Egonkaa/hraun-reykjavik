@@ -1,0 +1,47 @@
+---
+import FluxImage from './FluxImage.astro';
+import type { Dict } from '../i18n/en';
+import type { ImageView } from '../lib/images';
+import type { Listing } from '../data/listings';
+import { toEur } from '../data/listings';
+import { formatIsk, formatEur } from '../i18n';
+
+interface Props { d: Dict; img: Record<string, ImageView>; listing: Listing; onDemand: boolean }
+const { d, img, listing: l, onDemand } = Astro.props;
+const c = d.listings[l.id];
+const L = d.residences.labels;
+const district = d.districts.items[l.district];
+---
+<dialog class="dlg" id={`dlg-${l.id}`} aria-labelledby={`dlg-${l.id}-title`} data-dialog={l.id}>
+  <div class="dlg__media">
+    <FluxImage img={img[l.interior]} sizes="(min-width: 900px) 60vw, 100vw" onDemand={onDemand} />
+  </div>
+  <div class="dlg__panel">
+    <button class="dlg__close" type="button" data-dlg-close>
+      <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.5"/></svg>
+      <span>{d.residences.dialog.close}</span>
+    </button>
+    <p class="dlg__where">{l.postcode} {district.name} · {district.tag}</p>
+    <h2 class="sc-display dlg__title" id={`dlg-${l.id}-title`}>{c.name}</h2>
+    <p class="dlg__lede">{c.short}</p>
+    <p class="dlg__body">{c.body}</p>
+    <dl class="dlg__specs nums">
+      <div><dt>{L.size}</dt><dd>{l.sizeM2} m²</dd></div>
+      <div><dt>{L.rooms}</dt><dd>{l.rooms}</dd></div>
+      <div><dt>{L.bedrooms}</dt><dd>{l.bedrooms}</dd></div>
+      <div><dt>{L.bathrooms}</dt><dd>{l.bathrooms}</dd></div>
+      <div><dt>{l.isNew ? L.handover : L.built}</dt><dd>{l.isNew ? '2027' : l.built}</dd></div>
+    </dl>
+    <h3 class="dlg__h">{d.residences.dialog.features}</h3>
+    <ul class="dlg__features">
+      {c.features.map((f) => <li>{f}</li>)}
+    </ul>
+    <div class="dlg__ext">
+      <FluxImage img={img[l.exterior]} sizes="(min-width: 900px) 30vw, 90vw" onDemand={onDemand} />
+    </div>
+    <div class="dlg__foot">
+      <p class="dlg__price"><span class="nums">{formatIsk(l.priceIsk)}</span><span class="price-eur">{L.approx} {formatEur(toEur(l.priceIsk))}</span></p>
+      <a class="btn btn--accent" href="#viewing" data-book={l.id}>{d.residences.dialog.book}</a>
+    </div>
+  </div>
+</dialog>

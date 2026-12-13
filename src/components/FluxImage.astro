@@ -1,0 +1,51 @@
+---
+// One FLUX image: AVIF/WebP srcset, blurred placeholder while loading, and a
+// gradient fallback when the image is missing or fails to load.
+import type { ImageView } from '../lib/images';
+
+interface Props {
+  img: ImageView;
+  /** Art-directed variant for portrait viewports (e.g. phones). */
+  portrait?: ImageView;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+  /** Decorative planes get an empty alt. */
+  decorative?: boolean;
+  alt?: string;
+  onDemand?: boolean;
+}
+
+const { img, portrait, sizes, eager = false, class: cls, decorative = false, alt, onDemand = false } = Astro.props;
+const altText = decorative ? '' : (alt ?? img.alt);
+const usePortrait = portrait && portrait.ready;
+---
+<div
+  class:list={['fx', cls, !img.ready && 'fx--missing', img.alpha && 'fx--alpha', img.blend && `fx--${img.blend}`]}
+  style={`--fx-a:${img.fallback[0]};--fx-b:${img.fallback[1]}`}
+  data-fx={img.id}
+  data-fx-ondemand={!img.ready && onDemand ? '' : undefined}
+  data-fx-alt={!img.ready ? altText : undefined}
+  role={!img.ready && altText ? 'img' : undefined}
+  aria-label={!img.ready && altText ? altText : undefined}
+>
+  {img.lqip && !img.alpha && !img.blend && <img class="fx__lqip" src={img.lqip} alt="" aria-hidden="true" decoding="async" />}
+  {img.ready && (
+    <picture>
+      {usePortrait && <source media="(max-aspect-ratio: 4/5)" type="image/avif" srcset={portrait!.avif} sizes={sizes} />}
+      {usePortrait && <source media="(max-aspect-ratio: 4/5)" type="image/webp" srcset={portrait!.webp} sizes={sizes} />}
+      <source type="image/avif" srcset={img.avif} sizes={sizes} />
+      <source type="image/webp" srcset={img.webp} sizes={sizes} />
+      <img
+        class="fx__img"
+        src={img.src}
+        width={img.width}
+        height={img.height}
+        alt={altText}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchpriority={eager ? 'high' : undefined}
+      />
+    </picture>
+  )}
+</div>

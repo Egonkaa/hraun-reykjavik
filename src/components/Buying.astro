@@ -1,0 +1,27 @@
+---
+// Act 7 · Clarity. Administrative content, so compressed: a held heading and a
+// numbered list (here the sequence is real information, so the numbers stay).
+import type { Dict } from '../i18n/en';
+interface Props { d: Dict }
+const { d } = Astro.props;
+---
+<section id="buying" class="buying" data-scene="buying" aria-labelledby="buy-title">
+  <div class="sc-wrap buying__grid">
+    <div class="buying__head">
+      <h2 id="buy-title" class="sc-display sc-display--md">{d.buying.title}</h2>
+      <p class="sc-body">{d.buying.intro}</p>
+      <p class="buying__note">{d.buying.note}</p>
+    </div>
+    <ol class="steps" data-sc-in data-sc-stagger="60">
+      {d.buying.steps.map((s, i) => (
+        <li class="step">
+          <span class="step__n nums" aria-hidden="true">{String(i + 1)}</span>
+          <div>
+            <h3 class="step__t">{s.title}</h3>
+            <p class="step__p">{s.text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,39 @@
+---
+// Act 5 · Curiosity. Vertical scroll becomes lateral travel through four
+// neighbourhoods. The heading is the rail's first item, a closing note its last.
+import FluxImage from './FluxImage.astro';
+import type { Dict } from '../i18n/en';
+import type { ImageView } from '../lib/images';
+import { districts } from '../data/listings';
+interface Props { d: Dict; img: Record<string, ImageView>; onDemand: boolean }
+const { d, img, onDemand } = Astro.props;
+const n = districts.length + 2;
+---
+<section id="districts" class="districts" data-sc-act="pan" data-sc-span="3.6" data-scene="districts" aria-labelledby="dist-title">
+  <div data-sc-stage class="districts__stage">
+    <div class="rail" data-sc-pan="0.04" style={`--n:${n}`}>
+      <div class="rail__lead">
+        <h2 id="dist-title" class="sc-display sc-display--lg">{d.districts.title}</h2>
+        <p class="sc-body">{d.districts.intro}</p>
+      </div>
+      {districts.map((x, i) => {
+        const c = d.districts.items[x.id];
+        return (
+          <article class="dist" style={`--i:${i + 1}`}>
+            <div class="dist__fig">
+              <FluxImage img={img[x.image]} sizes="(min-width: 900px) 30vw, 78vw" onDemand={onDemand} />
+            </div>
+            <p class="dist__code nums">{x.postcode}</p>
+            <h3 class="dist__name">{c.name}</h3>
+            <p class="dist__tag">{c.tag}</p>
+            <p class="dist__text">{c.text}</p>
+          </article>
+        );
+      })}
+      <div class="rail__note" style={`--i:${districts.length + 1}`}>
+        <p>{d.districts.closing}</p>
+        <a class="link-arrow" href="#viewing" data-book="any">{d.nav.cta}</a>
+      </div>
+    </div>
+  </div>
+</section>

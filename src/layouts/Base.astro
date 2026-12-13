@@ -1,0 +1,43 @@
+---
+import '../styles/site.css';
+import type { Dict } from '../i18n/en';
+
+interface Props { d: Dict; preload?: string[] }
+const { d, preload = [] } = Astro.props;
+---
+<!doctype html>
+<html lang={d.locale}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>{d.meta.title}</title>
+  <meta name="description" content={d.meta.description} />
+  <meta name="theme-color" content="#07090c" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%230e1622'/><rect x='3' y='3' width='26' height='26' rx='4' fill='none' stroke='%23eef1f3' stroke-width='1.5'/><rect x='12' y='13' width='8' height='9' fill='%23f2b66d'/></svg>" />
+  {preload.map((href) => <link rel="preload" as="image" href={href} fetchpriority="high" />)}
+  <link rel="stylesheet" href="/vendor/scrollcraft/scrollcraft.css" />
+  <!-- Image states are tracked from the first byte: load/error can fire before
+       any module script runs. Capture phase, because these events do not bubble. -->
+  <script is:inline>
+    (function () {
+      function mark(e, cls) {
+        var t = e.target;
+        if (!t || t.tagName !== 'IMG' || !t.classList.contains('fx__img')) return;
+        var box = t.closest('.fx');
+        if (box) box.classList.add(cls);
+      }
+      document.addEventListener('load', function (e) { mark(e, 'is-loaded'); }, true);
+      document.addEventListener('error', function (e) { mark(e, 'fx--error'); }, true);
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">{d.skip}</a>
+  <span data-sc-progress aria-hidden="true"></span>
+  <div class="sc-grain" aria-hidden="true"></div>
+  <slot />
+  <script is:inline src="/vendor/scrollcraft/scrollcraft.js"></script>
+  <script is:inline>window.__sc = ScrollCraft.mount(document.body);</script>
+</body>
+</html>

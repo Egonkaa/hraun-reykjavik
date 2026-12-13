@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+data/
+lab/
+cache/flux/*/original.*
+cache/flux/*/keyed.png
+*.tmp
+.cache/

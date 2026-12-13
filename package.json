@@ -1,0 +1,28 @@
+{
+  "name": "hraun-reykjavik-residences",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Immersive scroll-driven real-estate site for Reykjavík, imagery generated server-side with the FLUX API.",
+  "scripts": {
+    "dev": "node scripts/run.mjs astro dev",
+    "build": "node scripts/run.mjs astro build",
+    "preview": "node scripts/run.mjs astro preview",
+    "start": "node scripts/run.mjs node --env-file-if-exists=.env ./dist/server/entry.mjs",
+    "generate:images": "node scripts/run.mjs node --env-file-if-exists=.env scripts/generate-images.mjs",
+    "check:secrets": "node scripts/run.mjs node --env-file-if-exists=.env scripts/check-secrets.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.0",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "astro": "^7.5.1",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}

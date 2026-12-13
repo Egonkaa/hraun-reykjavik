@@ -1,0 +1,381 @@
+{
+  "$comment": "Every image on the site is generated from this file by FLUX. Edit a prompt, then run `npm run generate:images -- --only <id>`. The stylePreamble is prepended verbatim to every prompt so the set reads as one shoot. width/height must be multiples of 16. key:'chroma' keys out a #00FF00 background into real alpha. blend:'screen' is composited with mix-blend-mode: screen (for light on black). window = the lit window rectangle as fractions of the image (x, y, w, h), used by the window-iris transition.",
+  "model": "flux-2-pro-preview",
+  "stylePreamble": "Editorial architectural photograph for a Nordic luxury real-estate portfolio, Reykjavik, Iceland. Medium-format camera, natural light, true-to-life colour, fine film grain, restrained grading of lava black, deep navy and misty grey with warm tungsten interior light. Photorealistic. No people unless stated. No text, no lettering, no logos, no signs, no watermarks.",
+  "images": [
+    {
+      "id": "hero-far",
+      "section": "hero",
+      "prompt": "Wide panorama across Faxafloi bay from the Reykjavik shore at blue hour in winter: calm dark water, the long snow-covered ridge of Mount Esja across the bay, thin low pale-blue clouds, a faint band of last light on the horizon. No buildings, no boats. The lower third is dark still water, the upper half is open deep-navy sky.",
+      "width": 1920,
+      "height": 1088,
+      "seed": 4101,
+      "widths": [
+        960,
+        1600,
+        2400
+      ],
+      "alt": "Faxaflói bay at blue hour with the snow-covered ridge of Mount Esja across the water.",
+      "fallback": [
+        "#0b1626",
+        "#1d2b40"
+      ]
+    },
+    {
+      "id": "hero-far-portrait",
+      "section": "hero",
+      "prompt": "Vertical view across Faxafloi bay from the Reykjavik shore at blue hour in winter: calm dark water in the lower third, the snow-covered ridge of Mount Esja across the bay at mid height, tall open deep-navy sky above with thin pale clouds. No buildings, no boats.",
+      "width": 896,
+      "height": 1600,
+      "seed": 4102,
+      "widths": [
+        480,
+        896
+      ],
+      "alt": "Faxaflói bay at blue hour with the snow-covered ridge of Mount Esja across the water.",
+      "fallback": [
+        "#0b1626",
+        "#1d2b40"
+      ]
+    },
+    {
+      "id": "hero-aurora",
+      "section": "hero",
+      "prompt": "Aurora borealis only: soft luminous green curtains with faint violet upper edges, arching diagonally across a completely black night sky. No stars, no land, no horizon, no clouds. Everything outside the aurora is pure black #000000.",
+      "width": 1920,
+      "height": 1088,
+      "seed": 4103,
+      "widths": [
+        960,
+        1600,
+        1920
+      ],
+      "blend": "screen",
+      "alt": "",
+      "fallback": [
+        "#000000",
+        "#000000"
+      ]
+    },
+    {
+      "id": "hero-city",
+      "section": "hero",
+      "prompt": "The rooftops of central Reykjavik at blue hour seen from a slightly elevated vantage point: the tall stepped concrete tower of Hallgrimskirkja church rising right of centre, the whole tower including its pointed tip fully inside the frame with generous empty space above it, the tip ending at about one quarter of the frame height from the top, around it small colourful corrugated-iron houses with snow on their roofs and warm lit windows, filling the lower half of the frame edge to edge. Studio compositing plate: the entire sky above the rooftops is a perfectly flat, uniform pure chroma-key green #00FF00, no gradient, no mist, no clouds, no aurora, no green light on the buildings.",
+      "width": 1920,
+      "height": 1088,
+      "seed": 4104,
+      "widths": [
+        960,
+        1600,
+        1920
+      ],
+      "key": "chroma",
+      "alt": "Snowy rooftops of central Reykjavik around the tower of Hallgrímskirkja.",
+      "fallback": [
+        "#0e1622",
+        "#0e1622"
+      ]
+    },
+    {
+      "id": "hero-near",
+      "section": "hero",
+      "prompt": "Foreground compositing plate: a low ridge of black volcanic lava rock covered in pale grey-green Icelandic moss with a dusting of fresh snow, photographed up close at ground level, spanning the full width of the bottom third of the frame, with an uneven top edge that dips lower in the middle. Everything above the rocks is a perfectly flat uniform pure chroma-key green #00FF00 background, no gradient, no green light on the rocks.",
+      "width": 1920,
+      "height": 1088,
+      "seed": 4105,
+      "widths": [
+        960,
+        1600,
+        1920
+      ],
+      "key": "chroma",
+      "alt": "",
+      "fallback": [
+        "#07090c",
+        "#07090c"
+      ]
+    },
+    {
+      "id": "thingholt-exterior",
+      "section": "listing",
+      "prompt": "A restored early-1900s two-storey timber house clad in dark slate-blue corrugated iron in the Thingholt quarter of Reykjavik at blue hour in winter, photographed straight on from the snowy street. Fresh snow on the pitched roof and the low garden wall. The house is dark except for one single large ground-floor window in the centre of the frame, glowing with warm amber interior light. Quiet, falling snow.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 5101,
+      "alt": "A slate-blue corrugated-iron townhouse in Þingholt at blue hour, snow on the roof, one large window glowing warm.",
+      "fallback": [
+        "#0f1a2a",
+        "#2a3346"
+      ],
+      "window": {
+        "x": 0.455,
+        "y": 0.545,
+        "w": 0.07,
+        "h": 0.13
+      }
+    },
+    {
+      "id": "thingholt-interior",
+      "section": "listing",
+      "prompt": "Interior of a restored Reykjavik townhouse living room at blue hour: wide oak floorboards, white-painted timber walls, a low wool sofa in oatmeal, a dark wood-burning stove, a paper pendant lamp and warm table lamps, shelves of books, a sheepskin on a lounge chair. Through the tall windows the snowy street and blue dusk. Warm, calm, lived-in Scandinavian design.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 5102,
+      "alt": "Warm living room with oak floors, a wool sofa, a wood stove and lamps, snow and blue dusk outside the windows.",
+      "fallback": [
+        "#3a2a1c",
+        "#7a5a3a"
+      ]
+    },
+    {
+      "id": "loft-exterior",
+      "section": "listing",
+      "prompt": "The top floor of a white-rendered three-storey 1930s building on a sloping street in central Reykjavik at dusk in winter, seen from street level slightly below, with a long dormer window glowing warm amber in the snowy roof and the tower of Hallgrimskirkja softly visible further up the street. Snow on the pavement and railings.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 5201,
+      "alt": "A white 1930s building on a sloping street at dusk with a warm lit dormer window, Hallgrímskirkja further up the hill.",
+      "fallback": [
+        "#101a28",
+        "#2b3444"
+      ],
+      "window": {
+        "x": 0.16,
+        "y": 0.18,
+        "w": 0.41,
+        "h": 0.13
+      }
+    },
+    {
+      "id": "loft-interior",
+      "section": "listing",
+      "prompt": "Interior of an attic loft apartment in central Reykjavik: sloped white ceilings with exposed pale timber beams, a long dormer window framing the snowy rooftops, a dining table in light ash with black chairs, a galley kitchen in matte charcoal, linen curtains, warm pendant light. Minimal, airy Scandinavian design, late afternoon winter light.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 5202,
+      "alt": "Attic loft with sloped white ceilings, timber beams, an ash dining table and a dormer window over snowy rooftops.",
+      "fallback": [
+        "#4a4038",
+        "#8f8274"
+      ]
+    },
+    {
+      "id": "shore-exterior",
+      "section": "listing",
+      "prompt": "A contemporary single-storey seafront house of dark charred timber and concrete on the Aegisida coast of west Reykjavik at blue hour, long horizontal form, a wide floor-to-ceiling window glowing warm amber facing the sea, low grass and snow in front, the grey sea and a distant snowy mountain on the horizon.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 5301,
+      "alt": "A long dark-timber seafront house on the Ægisíða coast at blue hour, its wide window glowing warm.",
+      "fallback": [
+        "#0d1724",
+        "#2b3a4a"
+      ],
+      "window": {
+        "x": 0.37,
+        "y": 0.505,
+        "w": 0.265,
+        "h": 0.16
+      }
+    },
+    {
+      "id": "shore-interior",
+      "section": "listing",
+      "prompt": "Interior of a contemporary seafront house in west Reykjavik: a long open living space with polished concrete floor, a deep grey modular sofa, a round travertine coffee table, a wall of floor-to-ceiling glass looking straight onto the grey North Atlantic sea and a snowy mountain, soft overcast daylight, a single warm floor lamp. Quiet Scandinavian minimalism.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 5302,
+      "alt": "Open living space with concrete floor and a grey sofa facing a glass wall onto the sea and a snowy mountain.",
+      "fallback": [
+        "#3c4148",
+        "#8a9099"
+      ]
+    },
+    {
+      "id": "laugardalur-exterior",
+      "section": "listing",
+      "prompt": "A 1960s Reykjavik detached house with white render, a flat roof and a large garden of birch trees in the Laugardalur district at dusk in winter, snow on the lawn and branches, a broad picture window glowing warm amber, steam faintly rising from a hot tub on the terrace.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 5401,
+      "alt": "A white 1960s house among snowy birch trees at dusk, a broad picture window glowing warm.",
+      "fallback": [
+        "#101b26",
+        "#2e3a44"
+      ],
+      "window": {
+        "x": 0.42,
+        "y": 0.51,
+        "w": 0.19,
+        "h": 0.25
+      }
+    },
+    {
+      "id": "laugardalur-interior",
+      "section": "listing",
+      "prompt": "Interior of a renovated 1960s Reykjavik family house: a wide living room with a teak sideboard, a tan leather lounge chair, a cream boucle sofa, terrazzo floor, a big picture window onto a snowy garden of birch trees, warm lamp light and late blue daylight. Mid-century Scandinavian design.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 5402,
+      "alt": "Mid-century living room with a teak sideboard, leather lounge chair and a picture window onto a snowy birch garden.",
+      "fallback": [
+        "#4a3a2c",
+        "#8d7860"
+      ]
+    },
+    {
+      "id": "hlidarendi-exterior",
+      "section": "listing",
+      "prompt": "A newly built five-storey apartment building in the Hlidarendi district of Reykjavik at blue hour in winter: clean facade of pale grey fibre-cement panels and dark window frames, deep balconies with timber soffits, one corner apartment on the third floor glowing warm amber, a snowy courtyard with young trees in the foreground.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 5501,
+      "alt": "A new pale-grey apartment building at blue hour with one warm-lit corner apartment above a snowy courtyard.",
+      "fallback": [
+        "#111c29",
+        "#33404e"
+      ],
+      "window": {
+        "x": 0.455,
+        "y": 0.235,
+        "w": 0.24,
+        "h": 0.16
+      }
+    },
+    {
+      "id": "hlidarendi-interior",
+      "section": "listing",
+      "prompt": "Interior of a brand-new corner apartment in Reykjavik: open-plan kitchen and living room, pale oak floor, white walls, a kitchen island in dark grey stone, a low linen sofa, corner windows on two sides showing the city lights at blue hour, warm pendant lights. Fresh, unlived-in, styled Scandinavian design.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 5502,
+      "alt": "Bright new open-plan corner apartment with a dark stone kitchen island and windows onto the city at blue hour.",
+      "fallback": [
+        "#3e3a36",
+        "#8b857c"
+      ]
+    },
+    {
+      "id": "district-midborg",
+      "section": "district",
+      "prompt": "A narrow sloping street in central Reykjavik at dusk in winter, small colourful corrugated-iron houses in ochre, red and teal with snow on the roofs, warm shop and cafe windows glowing, wet snowy pavement reflecting the light, nobody on the street.",
+      "width": 1024,
+      "height": 1280,
+      "seed": 6101,
+      "alt": "A narrow street of colourful corrugated-iron houses in central Reykjavik at dusk, snow on the roofs and warm windows.",
+      "fallback": [
+        "#1a1c26",
+        "#4a3a34"
+      ]
+    },
+    {
+      "id": "district-vesturbaer",
+      "section": "district",
+      "prompt": "The Aegisida seashore path in west Reykjavik in winter afternoon light: black volcanic shoreline rocks, a few old wooden fishermen's huts, calm grey sea, the snowy peninsula across the water, low sun on the horizon.",
+      "width": 1024,
+      "height": 1280,
+      "seed": 6201,
+      "alt": "The Ægisíða shoreline in west Reykjavik with black rocks, old fishermen's huts and a calm grey sea.",
+      "fallback": [
+        "#1b2430",
+        "#56606a"
+      ]
+    },
+    {
+      "id": "district-laugardalur",
+      "section": "district",
+      "prompt": "The Laugardalur valley in Reykjavik on a frosty winter morning: an outdoor geothermal swimming pool sending soft steam into the cold blue air, snow-covered lawns and bare birch trees around it, low golden sunrise light.",
+      "width": 1024,
+      "height": 1280,
+      "seed": 6301,
+      "alt": "Steam rising from an outdoor geothermal pool in Laugardalur on a frosty morning.",
+      "fallback": [
+        "#1c2a36",
+        "#6d7a84"
+      ]
+    },
+    {
+      "id": "district-hlidarendi",
+      "section": "district",
+      "prompt": "A new residential quarter in Reykjavik at blue hour: modern apartment blocks in pale grey and dark timber around a landscaped courtyard with young trees and snow, warm windows, clean lines.",
+      "width": 1024,
+      "height": 1280,
+      "seed": 6401,
+      "alt": "Modern apartment blocks in pale grey and timber around a snowy courtyard at blue hour.",
+      "fallback": [
+        "#121c28",
+        "#3c4652"
+      ]
+    },
+    {
+      "id": "why-geothermal",
+      "section": "why",
+      "prompt": "A steaming natural hot spring in a black lava field in Iceland at blue hour in winter, milky blue water, thick white steam rising into the cold air, snow on the dark rocks around it, mountains on the horizon.",
+      "width": 1920,
+      "height": 1088,
+      "seed": 7101,
+      "alt": "Steam rising from a milky blue hot spring in a snowy black lava field.",
+      "fallback": [
+        "#14232e",
+        "#5a6e78"
+      ]
+    },
+    {
+      "id": "why-life",
+      "section": "why",
+      "prompt": "The old harbour of Reykjavik on a clear winter afternoon, a few people walking along the waterfront in warm coats, seen small and from behind, moored wooden fishing boats, the snowy Mount Esja across the bay, low golden sun.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 7201,
+      "alt": "People walking along Reykjavik's old harbour in winter sun with fishing boats and Mount Esja across the bay.",
+      "fallback": [
+        "#1d2834",
+        "#7a6a58"
+      ]
+    },
+    {
+      "id": "why-safety",
+      "section": "why",
+      "prompt": "A quiet residential street in Reykjavik on a snowy winter evening, a child's wooden sledge left by a garden gate, warm windows, soft yellow street lamps, falling snow, no people.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 7301,
+      "alt": "A quiet snowy residential street at evening with a sledge by a garden gate and warm windows.",
+      "fallback": [
+        "#141e2a",
+        "#4a4a4e"
+      ]
+    },
+    {
+      "id": "why-investment",
+      "section": "why",
+      "prompt": "Close architectural detail of a new Reykjavik residential facade: dark-stained timber cladding, deep-set triple-glazed windows with slim black frames, crisp snow on the window ledges, soft blue-hour light with one warm interior glow.",
+      "width": 1536,
+      "height": 1024,
+      "seed": 7401,
+      "alt": "Detail of a new timber-clad facade with deep triple-glazed windows and snow on the ledges.",
+      "fallback": [
+        "#17202a",
+        "#3e4650"
+      ]
+    },
+    {
+      "id": "contact-night",
+      "section": "contact",
+      "prompt": "Night interior of a Reykjavik living room: on the left a tall window with snow falling past it and a dark street outside, a single warm floor lamp, a low wool sofa and a small oak table with two ceramic cups. The right half of the frame is a calm, plain, dark plastered wall in soft shadow with nothing on it.",
+      "width": 1920,
+      "height": 1088,
+      "seed": 8101,
+      "widths": [
+        960,
+        1600,
+        1920
+      ],
+      "alt": "A quiet living room at night: snow falls past the window, one warm lamp lights a sofa and two cups.",
+      "fallback": [
+        "#120e0c",
+        "#3a2a1e"
+      ]
+    }
+  ]
+}

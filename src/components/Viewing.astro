@@ -1,0 +1,88 @@
+---
+// Act 8 · Resolve. You are inside now: a night room, snow at the window, the
+// form on the table. Pinned briefly, the cue holds, nothing fades out.
+import FluxImage from './FluxImage.astro';
+import type { Dict } from '../i18n/en';
+import type { ImageView } from '../lib/images';
+import { listings } from '../data/listings';
+interface Props { d: Dict; img: Record<string, ImageView>; onDemand: boolean; status: string | null }
+const { d, img, onDemand, status } = Astro.props;
+const f = d.viewing.form;
+const today = new Date().toISOString().slice(0, 10);
+const statusText = status === 'sent' ? f.success : status === 'invalid' ? f.invalid : status === 'error' ? f.error : '';
+---
+<section id="viewing" class="viewing" data-sc-act="pin" data-sc-span="1.3" data-scene="viewing" aria-labelledby="view-title">
+  <div data-sc-stage class="viewing__stage">
+    <div class="viewing__bg" aria-hidden="true">
+      <FluxImage img={img['contact-night']} sizes="100vw" decorative onDemand={onDemand} />
+    </div>
+    <div class="viewing__scrim" aria-hidden="true"></div>
+
+    <div class="viewing__room" data-sc-cue="0 1 0 0">
+      <div class="viewing__intro">
+        <h2 id="view-title" class="sc-display viewing__title">{d.viewing.title}</h2>
+        <p class="viewing__text">{d.viewing.text}</p>
+      </div>
+
+      <form class="form" method="post" action="/api/viewing" data-viewing-form data-msg-ok={f.success} data-msg-invalid={f.invalid} data-msg-error={f.error} novalidate>
+        <div class="field">
+          <label for="v-name">{f.name}</label>
+          <input id="v-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120" />
+          <p class="field__err" id="v-name-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="v-email">{f.email}</label>
+          <input id="v-email" name="email" type="email" autocomplete="email" required maxlength="254" />
+          <p class="field__err" id="v-email-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="v-phone">{f.phone}</label>
+          <input id="v-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" />
+          <p class="field__err" id="v-phone-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="v-residence">{f.residence}</label>
+          <select id="v-residence" name="residence" data-residence-select>
+            <option value="any">{f.anyResidence}</option>
+            {listings.map((l) => <option value={l.id}>{d.listings[l.id].name}</option>)}
+          </select>
+          <p class="field__err" id="v-residence-err" hidden></p>
+        </div>
+        <div class="field">
+          <label for="v-date">{f.date}</label>
+          <input id="v-date" name="date" type="date" min={today} />
+          <p class="field__err" id="v-date-err" hidden></p>
+        </div>
+        <fieldset class="field field--mode">
+          <legend>{f.mode}</legend>
+          <label class="choice"><input type="radio" name="mode" value="in-person" checked /> <span>{f.inPerson}</span></label>
+          <label class="choice"><input type="radio" name="mode" value="video" /> <span>{f.video}</span></label>
+        </fieldset>
+        <div class="field field--wide">
+          <label for="v-message">{f.message}</label>
+          <textarea id="v-message" name="message" rows="2" maxlength="2000"></textarea>
+          <p class="field__err" id="v-message-err" hidden></p>
+        </div>
+        <div class="field field--wide field--hp" aria-hidden="true">
+          <label for="v-website">Website</label>
+          <input id="v-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
+        <div class="field field--wide field--consent">
+          <label class="choice"><input id="v-consent" name="consent" type="checkbox" required /> <span>{f.consent}</span></label>
+          <p class="field__err" id="v-consent-err" hidden></p>
+        </div>
+        <div class="form__foot field--wide">
+          <button class="btn btn--accent form__submit" type="submit" data-label={f.submit} data-sending={f.sending}>{f.submit}</button>
+          <p class:list={['form__status', status === 'sent' && 'is-ok', (status === 'invalid' || status === 'error') && 'is-bad']} role="status" aria-live="polite" data-form-status>{statusText}</p>
+        </div>
+      </form>
+    </div>
+
+    <footer class="foot">
+      <p class="foot__brand"><span class="foot__mark">{d.nav.brand}</span> <span class="sr-only">{d.footer.company}, </span>{d.footer.city}</p>
+      <p><a href={`mailto:${d.footer.email}`}>{d.footer.email}</a> · {d.footer.hours}</p>
+      <p class="foot__concept">{d.footer.concept}</p>
+      <a class="foot__top" href="#bay">{d.footer.top}</a>
+    </footer>
+  </div>
+</section>

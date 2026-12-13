@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import Hero from '../components/Hero.astro';
+import WindowPeak from '../components/WindowPeak.astro';
+import Residences from '../components/Residences.astro';
+import Districts from '../components/Districts.astro';
+import WhyIceland from '../components/WhyIceland.astro';
+import Buying from '../components/Buying.astro';
+import Viewing from '../components/Viewing.astro';
+import { t } from '../i18n';
+import { getImages, onDemandEnabled } from '../lib/images';
+import { listings } from '../data/listings';
+
+export const prerender = false; // reads the image cache on each request
+
+const d = t(Astro.currentLocale);
+const img = await getImages();
+const onDemand = onDemandEnabled();
+const featured = listings.find((l) => l.featured)!;
+const status = Astro.url.searchParams.get('viewing');
+---
+<Base d={d}>
+  <SiteHeader d={d} />
+  <main id="main" data-ondemand={onDemand ? '' : undefined}>
+    <Hero d={d} img={img} onDemand={onDemand} />
+
+    <section class="threshold" aria-label={d.nav.scenes.inside}>
+      <p class="threshold__line" data-sc-in>{d.threshold}</p>
+    </section>
+
+    <WindowPeak d={d} img={img} listing={featured} onDemand={onDemand} />
+    <Residences d={d} img={img} onDemand={onDemand} />
+    <Districts d={d} img={img} onDemand={onDemand} />
+    <WhyIceland d={d} img={img} onDemand={onDemand} />
+    <Buying d={d} />
+    <Viewing d={d} img={img} onDemand={onDemand} status={status} />
+  </main>
+  <script>
+    import '../scripts/page';
+  </script>
+</Base>

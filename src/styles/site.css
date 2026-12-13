@@ -236,16 +236,26 @@ body {
 
 /* a soft pool of night behind the copy, so the text holds over Esja's snow */
 .hero__copy::before {
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  content: ""; position: absolute; z-index: 4; pointer-events: none;
   inset: -18% -28% -26% -22%;
   background: radial-gradient(closest-side, rgba(7, 9, 12, 0.62), rgba(7, 9, 12, 0.32) 62%, transparent);
 }
+/* The copy block makes no stacking context of its own, so its parts sit at
+   different depths: the headline between the city and the lava (the ridge rises
+   over it as you leave), the subline and buttons above every plane, so nothing
+   you can read or click is ever covered. Motion moves to the parts. */
 .hero__copy {
   position: absolute; left: var(--sc-gutter); top: clamp(7rem, 21vh, 13rem);
-  max-width: min(40rem, 52vw); z-index: 4;
+  max-width: min(40rem, 52vw);
+}
+.hero__copy::before, .hero__title, .hero__sub, .hero__actions {
+  position: relative;
   transform: translate3d(0, calc(var(--sc-p, 0) * -110px), 0);
   opacity: calc(1 - max(0, var(--sc-p, 0) - 0.5) * 2.4);
 }
+.hero__copy::before { position: absolute; }
+.hero__title { z-index: 4; }
+.hero__sub, .hero__actions { z-index: 8; }
 .hero__title {
   font-size: clamp(2.6rem, 1.4rem + 4.6vw, 6.2rem); line-height: 1.02; margin: 0;
   text-wrap: balance; text-shadow: 0 2px 30px rgba(4, 8, 14, 0.55);
@@ -563,7 +573,7 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .hero__aurora-drift, .hero__mist, .aurora-curtain { animation: none; }
   .aurora-curtain--ripple, .aurora-curtain--rays { display: none; }
-  .hero__plane, .hero__copy, .hero__lean { transform: none !important; opacity: 1 !important; }
+  .hero__plane, .hero__copy, .hero__lean, .hero__copy::before, .hero__title, .hero__sub, .hero__actions { transform: none !important; opacity: 1 !important; }
   .hero__plane--city { transform: translate3d(0, var(--city-y), 0) scale(var(--city-s)) !important; }
   /* no pinned travel for the hero and the peak: they become still scenes */
   .hero.sc-act--pinned, .peak.sc-act--pinned { height: 100svh !important; }

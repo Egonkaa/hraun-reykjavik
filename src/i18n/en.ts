@@ -124,6 +124,8 @@ export const en = {
       consent: 'I agree that HRAUN may store these details to arrange my viewing.',
       submit: 'Book a viewing', sending: 'Sending…',
       success: 'Thank you. Your request is saved and an agent will reply by email.',
+      demoConsent: 'I understand this is a demo site and my details are not sent or stored.',
+      demoSuccess: 'Thank you. This is a demo site, so your request was not sent or stored.',
       error: 'Something went wrong and your request was not saved. Please try again.',
       invalid: 'Please check the highlighted fields.',
     },

@@ -10,3 +10,4 @@ cache/flux/*/original.*
 cache/flux/*/keyed.png
 *.tmp
 .cache/
+.vercel/

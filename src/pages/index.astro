@@ -11,6 +11,7 @@ import Viewing from '../components/Viewing.astro';
 import { t } from '../i18n';
 import { getImages, onDemandEnabled } from '../lib/images';
 import { listings } from '../data/listings';
+import { viewingDemo } from '../lib/demo';
 
 export const prerender = false; // reads the image cache on each request
 
@@ -34,7 +35,7 @@ const status = Astro.url.searchParams.get('viewing');
     <Districts d={d} img={img} onDemand={onDemand} />
     <WhyIceland d={d} img={img} onDemand={onDemand} />
     <Buying d={d} />
-    <Viewing d={d} img={img} onDemand={onDemand} status={status} />
+    <Viewing d={d} img={img} onDemand={onDemand} status={status} demo={viewingDemo()} />
   </main>
   <script>
     import '../scripts/page';

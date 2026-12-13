@@ -6,6 +6,7 @@ import { appendFile, mkdir } from 'node:fs/promises';
 import { randomUUID } from 'node:crypto';
 import path from 'node:path';
 import { listings } from '../../data/listings';
+import { viewingDemo } from '../../lib/demo';
 
 export const prerender = false;
 
@@ -63,6 +64,11 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   const { errors, data } = validate(fields);
   if (Object.keys(errors).length) {
     return wantsJson ? Response.json({ ok: false, errors }, { status: 422 }) : redirect('/?viewing=invalid#viewing', 303);
+  }
+
+  // Demo mode (default on Vercel): validated, thanked, nothing stored.
+  if (viewingDemo()) {
+    return wantsJson ? Response.json({ ok: true, demo: true }) : redirect('/?viewing=sent#viewing', 303);
   }
 
   try {
